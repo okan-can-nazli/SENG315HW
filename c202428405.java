@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-//! class implements
 
 public class c202428405 {
 
@@ -26,6 +25,7 @@ static class Rabbit implements Runnable {
         this.name = name;
         this.points = 0;
         this.index=0;
+        this.box=box;
         box.slots[0].rabbits.add(this); 
 
     }
@@ -51,6 +51,7 @@ static class Carrot {
         this.placedAt = System.currentTimeMillis();
     }
 }
+
 
 
 // I may also can use 2d array however ArrayList is so much easier
@@ -160,9 +161,41 @@ static class Box {
         for (int i = 0; i < rabbit_count; i++) {
         rabbits[i] = new Rabbit("Rabbit " + (i + 1), box);}
 
-        System.out.println("The game starts");
+
+    //!Create person,remover,rabbit threads
+
+    Thread person_thread = new Thread(() -> {
+        while (true) {
+            try {
+                Thread.sleep(carrot_rate);
+            } catch (InterruptedException e) {
+                return;
+            }
+            box.place_carrot();
+        }
+    });
+
+    Thread remover_thread = new Thread(() -> {
+        while (true) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                return;
+            }
+            box.remove_carrot(carrot_timeout);
+        }
+    });
+
+    Thread[] rabbit_threads = new Thread[rabbit_count];
+    for (int i = 0; i < rabbit_count; i++) {
+        rabbit_threads[i] = new Thread(rabbits[i]);
+    }
+        
+    System.out.println("The game starts");
+
     
-     } 
+     }
+
     }
    
     
