@@ -63,8 +63,18 @@ class Box {
     slots[slot].carrots.add(new Carrot(slot));   
     System.out.printf("Carrot placed in box %d%n", slot);
 }
-    void remove_carrot(long timeout){
-        System.out.println("Carrot removed");
+
+    void remove_carrot(long timeout) {
+        long now = System.currentTimeMillis();
+        for (int i = 0; i < slots.length; i++) {
+            ArrayList<Carrot> list = slots[i].carrots;
+            for (int j = list.size() - 1; j >= 0; j--) { 
+                if (now - list.get(j).placedAt >= timeout) {
+                    list.remove(j);
+                    System.out.printf("Carrot in box %d removed%n", i);
+                }
+            }
+        }
     }
 
 
