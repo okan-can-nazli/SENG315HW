@@ -110,8 +110,7 @@ static class Box {
     if (!list.isEmpty()) {
         list.remove(0);
         r.points++;
-        System.out.printf("%s ate a carrot in box %d%n", r.name, r.index);
-    }
+    System.out.printf("%s eats carrot in box %d%n", r.name, r.index);    }
 }
 }
 
@@ -193,7 +192,27 @@ static class Box {
         
     System.out.println("The game starts");
 
+    //! Start threads 
+    person_thread.start();
+    remover_thread.start();
+    for (Thread t : rabbit_threads) t.start();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     
+    System.out.println("Game over!");
+
      }
 
     }
