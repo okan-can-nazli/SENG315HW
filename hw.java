@@ -46,7 +46,7 @@ class Box {
         }
     }
 
-    void rabbit_jumps(Rabbit r) {
+    synchronized void rabbit_jumps(Rabbit r) {
       
         slots[r.index].rabbits.remove(r);
         r.index++;
@@ -58,13 +58,13 @@ class Box {
         }
     }
 
-    void place_carrot() {
+    synchronized void place_carrot() {
     int slot = rnd.nextInt(slots.length);  
     slots[slot].carrots.add(new Carrot(slot));   
     System.out.printf("Person puts carrot to box %d%n", slot);
 }
 
-    void remove_carrot(long timeout) {
+    synchronized void remove_carrot(long timeout) {
         long now = System.currentTimeMillis();
         for (int i = 0; i < slots.length; i++) { // double for loop may cause speed issues, we will see that later
             ArrayList<Carrot> list = slots[i].carrots;
@@ -77,14 +77,13 @@ class Box {
         }
     }
 
-    void eat_carrot(Rabbit r) {
+    synchronized void eat_carrot(Rabbit r) {
     ArrayList<Carrot> list = slots[r.index].carrots;
     if (!list.isEmpty()) {
         list.remove(0);
         r.points++;
-    }}
-
-
+        System.out.printf("%s ate a carrot in box %d%n", r.name, r.index);
+    }
 }
 
 public class hw {
