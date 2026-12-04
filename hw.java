@@ -61,12 +61,12 @@ class Box {
     void place_carrot() {
     int slot = rnd.nextInt(slots.length);  
     slots[slot].carrots.add(new Carrot(slot));   
-    System.out.printf("Carrot placed in box %d%n", slot);
+    System.out.printf("Person puts carrot to box %d%n", slot);
 }
 
     void remove_carrot(long timeout) {
         long now = System.currentTimeMillis();
-        for (int i = 0; i < slots.length; i++) {
+        for (int i = 0; i < slots.length; i++) { // double for loop may cause speed issues, we will see that later
             ArrayList<Carrot> list = slots[i].carrots;
             for (int j = list.size() - 1; j >= 0; j--) { 
                 if (now - list.get(j).placedAt >= timeout) {
@@ -76,6 +76,13 @@ class Box {
             }
         }
     }
+
+    void eat_carrot(Rabbit r) {
+    ArrayList<Carrot> list = slots[r.index].carrots;
+    if (!list.isEmpty()) {
+        list.remove(0);
+        r.points++;
+    }}
 
 
 }
@@ -113,10 +120,10 @@ public class hw {
         Box box = new Box(box_count);
         Rabbit[] rabbits = new Rabbit[rabbit_count];
         for (int i = 0; i < rabbit_count; i++) {
-        rabbits[i] = new Rabbit("Rabbit " + (i + 1), box);
+        rabbits[i] = new Rabbit("Rabbit " + (i + 1), box);}
 
         System.out.println("The game starts");
-    }
+    
      } 
     }
    
