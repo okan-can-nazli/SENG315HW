@@ -1,0 +1,113 @@
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Scanner;
+
+class Slot {
+    ArrayList<Rabbit> rabbits = new ArrayList<>();
+    ArrayList<Carrot> carrots = new ArrayList<>();
+}
+
+class Rabbit {
+    String name;
+    int points;
+    int index;
+
+    Rabbit(String name,Box box) {
+        this.name = name;
+        this.points = 0;
+        this.index=0;
+        box.slots[0].rabbits.add(this); 
+
+    }
+}
+
+class Carrot {
+    int index;         
+    long placedAt; // provides to obtain duration info
+
+    Carrot(int index) {
+        this.index = index;
+        this.placedAt = System.currentTimeMillis();
+    }
+}
+
+
+// I may also can use 2d array however ArrayList is so much easier
+class Box {
+    
+    Slot[] slots;
+    Random rnd = new Random();
+
+    Box(int n) {
+    slots = new Slot[n];
+
+        for (int i = 0; i < n; i++) { // I was expecting a better box structure from me anyway I jsut used "for loop"
+            slots[i]= new Slot();
+        }
+    }
+
+    void rabbit_jumps(Rabbit r) {
+      
+        slots[r.index].rabbits.remove(r);
+        r.index++;
+        slots[r.index].rabbits.add(r);
+        System.out.printf("%s jumps to box %d%n", r.name, r.index);
+          if (r.index == slots.length - 1) {
+            System.out.println(r.name + "  has " + r.points + "points");
+            return;
+        }
+    }
+
+    void place_carrot() {
+    int slot = rnd.nextInt(slots.length);  
+    slots[slot].carrots.add(new Carrot(slot));   
+    System.out.printf("Carrot placed in box %d%n", slot);
+}
+    void remove_carrot(long timeout){
+        System.out.println("Carrot removed");
+    }
+
+
+}
+
+public class hw {
+    public static void main(String[] args) {
+
+        //!==================================================================
+        Scanner sc = new Scanner(System.in);
+
+
+        System.out.print("Enter number of rabbits: ");
+        int rabbit_count = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Enter number of boxes: ");
+        int box_count = Integer.parseInt(sc.nextLine());
+
+        if (rabbit_count < 1 || box_count < 1) {
+            System.out.println("Both numbers must be at least 1");
+            sc.close();
+            return;
+        }
+
+        System.out.print("Enter carrot producing rate (X): ");
+        int carrot_rate = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Enter carrot timeout (Y): ");
+        int carrot_timeout = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Enter sleeping time for rabbits (Z): ");
+        int sleep_time = Integer.parseInt(sc.nextLine());
+        //!=======================================================================
+
+
+        Box box = new Box(box_count);
+        Rabbit[] rabbits = new Rabbit[rabbit_count];
+        for (int i = 0; i < rabbit_count; i++) {
+        rabbits[i] = new Rabbit("Rabbit " + (i + 1), box);
+
+        System.out.println("The game starts");
+    }
+     } 
+    }
+   
+    
