@@ -52,6 +52,9 @@ class Box {
         r.index++;
         slots[r.index].rabbits.add(r);
         System.out.printf("%s jumps to box %d%n", r.name, r.index);
+
+        eat_carrot(r); // rabbit jumps and DİRECTLY eat if there is a carrot
+
           if (r.index == slots.length - 1) {
             System.out.println(r.name + "  has " + r.points + "points");
             return;
@@ -86,7 +89,7 @@ class Box {
     }
 }
 
-public class hw {
+public class c202428405 {
     public static void main(String[] args) {
 
         //!==================================================================
