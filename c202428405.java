@@ -2,12 +2,16 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-class Slot {
+public class c202428405 {
+
+
+
+static class Slot {
     ArrayList<Rabbit> rabbits = new ArrayList<>();
     ArrayList<Carrot> carrots = new ArrayList<>();
 }
 
-class Rabbit {
+static class Rabbit {
     String name;
     int points;
     int index;
@@ -21,7 +25,7 @@ class Rabbit {
     }
 }
 
-class Carrot {
+static class Carrot {
     int index;         
     long placedAt; // provides to obtain duration info
 
@@ -33,7 +37,7 @@ class Carrot {
 
 
 // I may also can use 2d array however ArrayList is so much easier
-class Box {
+static class Box {
     
     Slot[] slots;
     Random rnd = new Random();
@@ -56,7 +60,7 @@ class Box {
         eat_carrot(r); // rabbit jumps and DİRECTLY eat if there is a carrot
 
           if (r.index == slots.length - 1) {
-            System.out.println(r.name + "  has " + r.points + "points");
+            System.out.println(r.name + "  has " + r.points + "points%n");
             return;
         }
     }
@@ -88,9 +92,21 @@ class Box {
         System.out.printf("%s ate a carrot in box %d%n", r.name, r.index);
     }
 }
+}
 
-public class c202428405 {
-    public static void main(String[] args) {
+
+
+
+
+
+
+
+
+
+
+
+
+    public static void main(String[] args) { //!MAİN
 
         //!==================================================================
         Scanner sc = new Scanner(System.in);
