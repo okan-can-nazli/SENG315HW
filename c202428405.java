@@ -1,6 +1,11 @@
+
+//! U can access the repo via : https://github.com/okan-can-nazli/SENG315HW.git
+
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
+
+//! class implements
 
 public class c202428405 {
 
@@ -11,7 +16,8 @@ static class Slot {
     ArrayList<Carrot> carrots = new ArrayList<>();
 }
 
-static class Rabbit {
+static class Rabbit implements Runnable {
+    Box box; // all rabbits are in same box (not slot)
     String name;
     int points;
     int index;
@@ -23,6 +29,17 @@ static class Rabbit {
         box.slots[0].rabbits.add(this); 
 
     }
+
+    public void run() {
+        while (index < box.slots.length-1) {
+            try {
+                Thread.sleep(box.sleep_time);
+            } catch (InterruptedException e) {
+                return;
+            }
+            box.rabbit_jumps(this);
+        }
+}
 }
 
 static class Carrot {
@@ -39,10 +56,13 @@ static class Carrot {
 // I may also can use 2d array however ArrayList is so much easier
 static class Box {
     
+    int sleep_time; // input
     Slot[] slots;
     Random rnd = new Random();
 
-    Box(int n) {
+    Box(int n, int sleep_time) {
+
+        this.sleep_time = sleep_time;
     slots = new Slot[n];
 
         for (int i = 0; i < n; i++) { // I was expecting a better box structure from me anyway I jsut used "for loop"
@@ -60,7 +80,7 @@ static class Box {
         eat_carrot(r); // rabbit jumps and DİRECTLY eat if there is a carrot
 
           if (r.index == slots.length - 1) {
-            System.out.println(r.name + "  has " + r.points + "points%n");
+            System.out.printf("%s has %d points%n", r.name, r.points);
             return;
         }
     }
@@ -135,7 +155,7 @@ static class Box {
         //!=======================================================================
 
 
-        Box box = new Box(box_count);
+        Box box = new Box(box_count, sleep_time);
         Rabbit[] rabbits = new Rabbit[rabbit_count];
         for (int i = 0; i < rabbit_count; i++) {
         rabbits[i] = new Rabbit("Rabbit " + (i + 1), box);}
