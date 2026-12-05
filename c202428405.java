@@ -8,8 +8,6 @@ import java.util.Scanner;
 
 public class c202428405 {
 
-
-
 static class Slot {
     ArrayList<Rabbit> rabbits = new ArrayList<>();
     ArrayList<Carrot> carrots = new ArrayList<>();
@@ -51,8 +49,6 @@ static class Carrot {
         this.placedAt = System.currentTimeMillis();
     }
 }
-
-
 
 // I may also can use 2d array however ArrayList is so much easier
 static class Box {
@@ -116,16 +112,6 @@ static class Box {
 
 
 
-
-
-
-
-
-
-
-
-
-
     public static void main(String[] args) { //!MAİN
 
         //!==================================================================
@@ -177,7 +163,7 @@ static class Box {
     Thread remover_thread = new Thread(() -> {
         while (true) {
             try {
-                Thread.sleep(10);
+                Thread.sleep(10); //! give 10 ms for rabbits move because remove_carrot is synchronized 
             } catch (InterruptedException e) {
                 return;
             }
@@ -196,7 +182,8 @@ static class Box {
     person_thread.start();
     remover_thread.start();
     for (Thread t : rabbit_threads) t.start();
-    
+
+    //! Join Threads
     try {
         for (Thread t : rabbit_threads) t.join();
         person_thread.interrupt();
@@ -210,7 +197,6 @@ static class Box {
     System.out.println("Game over!");
 
      }
-
     }
    
     
