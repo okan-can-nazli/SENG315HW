@@ -196,20 +196,16 @@ static class Box {
     person_thread.start();
     remover_thread.start();
     for (Thread t : rabbit_threads) t.start();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+    try {
+        for (Thread t : rabbit_threads) t.join();
+        person_thread.interrupt();
+        remover_thread.interrupt();
+        person_thread.join();
+        remover_thread.join();
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
     
     System.out.println("Game over!");
 
